@@ -1,22 +1,9 @@
-const steps = [
-  {
-    title: "Discover & align",
-    body: "We clarify audience, offer, and success metrics (often with a tight workshop) so the site and campaigns chase one measurable outcome.",
-  },
-  {
-    title: "Build & launch",
-    body: "Design and copy move together: prototype sections, ship production-ready pages, and prep analytics so you can learn from day one.",
-  },
-  {
-    title: "Measure & iterate",
-    body: "We review funnel signals, prioritize experiments, and fold learnings back into the site. Especially important after SaaS or AI releases.",
-  },
-];
+import { processSteps } from "@/content/process";
 
 export function ProcessSteps() {
   return (
     <ol className="grid gap-6 lg:grid-cols-3 lg:gap-8">
-      {steps.map((step, i) => (
+      {processSteps.map((step, i) => (
         <li
           key={step.title}
           className="rounded-[1.75rem] border border-white/[0.08] bg-[var(--surface-elevated)] p-7 sm:p-8"

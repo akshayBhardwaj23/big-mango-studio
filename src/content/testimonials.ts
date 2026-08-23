@@ -1,29 +1,24 @@
 export type Testimonial = {
   quote: string;
+  /** Real first + last name. Required: anonymous quotes read as fabricated. */
   name: string;
-  role?: string;
+  /** e.g. "Founder", "Head of Product" */
+  role: string;
   company: string;
+  /** Link to the person or company so the quote is verifiable */
   href?: string;
+  /** Headshot under /public/testimonials/ */
+  avatar?: string;
 };
 
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Akshay helped us simplify our product story and improve clarity massively.",
-    name: "Founder",
-    company: "ZYYP",
-    href: "https://zyyp.ai/",
-  },
-  {
-    quote:
-      "Fast execution without the agency theater. Our funnel finally reads like the product we sell.",
-    name: "Founder",
-    company: "Early-stage SaaS",
-  },
-  {
-    quote:
-      "The site matches how technical buyers evaluate us: clear claims, proof, and a single next step.",
-    name: "Product lead",
-    company: "AI startup",
-  },
-];
+/**
+ * Only real, attributable quotes belong here.
+ *
+ * TestimonialsSection renders nothing while this is empty, so the homepage
+ * simply skips the section rather than showing anonymous filler.
+ *
+ * TODO: collect quotes from Fuchsia Shaw, Slick Stiles, and ZYYP. Each needs a
+ * real name, role, and company — plus a headshot in /public/testimonials/ and a
+ * link to the person or company if they'll allow it.
+ */
+export const testimonials: Testimonial[] = [];

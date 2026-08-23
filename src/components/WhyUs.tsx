@@ -1,7 +1,12 @@
-import { ButtonLink } from "@/components/ButtonLink";
 import Image from "next/image";
-import { bookConversionPlan } from "@/content/cta";
-import { mailtoLink } from "@/content/site";
+import {
+  founder,
+  founderBackground,
+  founderBio,
+  founderQuote,
+  founderRecognition,
+  founderStats,
+} from "@/content/founder";
 
 export function WhyUs() {
   return (
@@ -28,74 +33,84 @@ export function WhyUs() {
               An engineering-led studio: product{" "}
               <span className="text-[var(--accent)]">+ conversion</span>.
             </h2>
+
             <div className="mt-8 rounded-2xl border border-white/[0.1] bg-[var(--surface-elevated)] p-4">
               <div className="flex items-center gap-4">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10">
                   <Image
-                    src="/akshay-bhardwaj.png"
-                    alt="Akshay Bhardwaj"
+                    src={founder.image}
+                    alt={founder.name}
                     fill
                     className="object-cover"
                     sizes="64px"
                   />
                 </div>
-                <div>
-                  <p className="font-semibold text-white">Akshay Bhardwaj</p>
-                  <p className="text-sm text-neutral-400">
-                    Founder, Big Mango Studio
-                  </p>
-                  <a
-                    href="https://www.linkedin.com/in/akshaybhardwaj-23/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-neutral-300 underline-offset-4 hover:text-white hover:underline"
-                  >
-                    LinkedIn profile
-                  </a>
+                <div className="min-w-0">
+                  <p className="font-semibold text-white">{founder.name}</p>
+                  <p className="text-sm text-neutral-400">{founder.role}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                    <a
+                      href={founder.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-300 underline-offset-4 hover:text-white hover:underline"
+                    >
+                      LinkedIn
+                    </a>
+                    <a
+                      href={founder.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-300 underline-offset-4 hover:text-white hover:underline"
+                    >
+                      Full background
+                    </a>
+                  </div>
                 </div>
               </div>
               <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-xl border border-white/10 bg-black/30 px-2 py-2">
-                  <p className="text-xs text-neutral-500">Experience</p>
-                  <p className="text-sm font-semibold text-white">10+ years</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-black/30 px-2 py-2">
-                  <p className="text-xs text-neutral-500">Focus</p>
-                  <p className="text-sm font-semibold text-white">SaaS + AI</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-black/30 px-2 py-2">
-                  <p className="text-xs text-neutral-500">Approach</p>
-                  <p className="text-sm font-semibold text-white">Conversion</p>
-                </div>
+                {founderStats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-white/10 bg-black/30 px-2 py-3"
+                  >
+                    <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--accent)]">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-xs leading-snug text-neutral-500">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
+
             <div className="mt-6 rounded-[1.5rem] border border-white/[0.1] bg-[var(--surface-elevated)] p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-                Recognition
+                {founderRecognition.eyebrow}
               </p>
               <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
-                Google Gen AI Exchange Hackathon: Top 10 Finalist
+                {founderRecognition.title}
               </h3>
               <p className="mt-2 text-sm text-neutral-400">
-                Recognized among nationwide submissions for the AI Analyst for
-                Startup Evaluation problem statement.
+                {founderRecognition.body}
               </p>
               <a
-                href="/google-hackathon-certificate.png"
+                href={founderRecognition.certificate}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 block overflow-hidden rounded-xl border border-white/10"
               >
                 <Image
-                  src="/google-hackathon-certificate.png"
-                  alt="Google Gen AI Exchange Hackathon certificate for Akshay Bhardwaj"
+                  src={founderRecognition.certificate}
+                  alt={`Google Gen AI Exchange Hackathon certificate for ${founder.name}`}
                   width={1200}
                   height={900}
                   className="h-auto w-full object-cover"
                 />
               </a>
               <a
-                href="/google-hackathon-certificate.png"
+                href={founderRecognition.certificate}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-block text-sm text-neutral-300 underline-offset-4 hover:text-white hover:underline"
@@ -108,23 +123,22 @@ export function WhyUs() {
           <div className="space-y-8 text-base leading-relaxed text-neutral-400 sm:text-lg">
             <div>
               <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
-                What we do differently
+                Who you&apos;re working with
               </h3>
-              <p className="mt-3">
-                We&apos;re a small product-minded team led by Akshay Bhardwaj,
-                with engineers and builders who&apos;ve shipped banking platforms,
-                AI tools, and launch sites where performance and behavior actually
-                matter. We don&apos;t treat your homepage like a portfolio piece.
-              </p>
+              {founderBio.map((para) => (
+                <p key={para.slice(0, 32)} className="mt-3">
+                  {para}
+                </p>
+              ))}
             </div>
             <div>
               <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
                 Why it matters
               </h3>
               <p className="mt-3">
-                SaaS and AI buyers decide fast. If the story is fuzzy or the
-                next step is unclear, traffic leaks. We align messaging, layout,
-                and CTAs so visitors see value and know what to do, whether
+                SaaS and AI buyers decide fast. If the story is fuzzy or the next
+                step is unclear, traffic leaks. We align messaging, layout, and
+                CTAs so visitors see value and know what to do, whether
                 that&apos;s a demo, a trial, or a purchase.
               </p>
             </div>
@@ -145,35 +159,17 @@ export function WhyUs() {
                 Background
               </p>
               <ul className="mt-4 space-y-2 text-sm text-neutral-300">
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                  <span>10+ years building products and brands</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                  <span>Worked on large-scale banking and product platforms</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                  <span>Built AI SaaS products and tools</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                  <span>Focus: conversion, performance, and product clarity</span>
-                </li>
+                {founderBackground.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
               <p className="mt-5 text-sm italic text-white">
-                “No fluff. No bloated agency process. Just focused builds from our
-                team that ship fast and perform.”
+                &ldquo;{founderQuote}&rdquo;
               </p>
             </div>
-            <ButtonLink
-              href={mailtoLink(bookConversionPlan.mailSubject)}
-              variant="primary"
-              className="mt-2 inline-flex px-8 py-3.5 text-base"
-            >
-              {bookConversionPlan.label}
-            </ButtonLink>
           </div>
         </div>
       </div>

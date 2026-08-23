@@ -50,6 +50,22 @@ export function ProjectCard({ project, priority }: Props) {
         <p className="mt-3 text-sm leading-relaxed text-neutral-400">
           {project.context}
         </p>
+        {project.metrics?.length ? (
+          <dl className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-black/25 p-3 text-center">
+            {/* col-reverse so the value reads first visually while the dt/dd
+                order stays semantically correct for screen readers. */}
+            {project.metrics.slice(0, 3).map((m) => (
+              <div key={m.label} className="flex min-w-0 flex-col-reverse">
+                <dt className="mt-0.5 text-[0.7rem] leading-tight text-neutral-500">
+                  {m.label}
+                </dt>
+                <dd className="font-[family-name:var(--font-display)] text-lg font-bold tabular-nums text-[var(--accent)]">
+                  {m.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
           Results
         </p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, mailtoLink } from "@/content/site";
+import { founder } from "@/content/founder";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -33,12 +34,52 @@ export function SiteFooter() {
             >
               {siteConfig.email}
             </a>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li>
+                <a
+                  href={founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-300 hover:text-white"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={founder.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-300 hover:text-white"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href={founder.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-300 hover:text-white"
+                >
+                  {founder.name}
+                </a>
+              </li>
+            </ul>
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               Explore
             </p>
             <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/#teardown"
+                  className="font-medium text-[var(--accent)] hover:brightness-110"
+                >
+                  Free teardown
+                </Link>
+              </li>
               <li>
                 <Link href="/work" className="text-neutral-300 hover:text-white">
                   Projects

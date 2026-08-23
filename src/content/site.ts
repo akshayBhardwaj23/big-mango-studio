@@ -11,9 +11,18 @@ export const siteConfig = {
   locale: "en_US",
 } as const;
 
-export function mailtoLink(subject?: string) {
-  const params = new URLSearchParams();
-  if (subject) params.set("subject", subject);
-  const q = params.toString();
+/**
+ * Build a mailto: URL.
+ *
+ * Note: this deliberately does NOT use URLSearchParams. That encodes spaces as
+ * "+", which mail clients render literally in a mailto subject line — you get
+ * "Big+Mango+Studio:+Book+a+call". encodeURIComponent gives %20, which they
+ * decode correctly.
+ */
+export function mailtoLink(subject?: string, body?: string) {
+  const parts: string[] = [];
+  if (subject) parts.push(`subject=${encodeURIComponent(subject)}`);
+  if (body) parts.push(`body=${encodeURIComponent(body)}`);
+  const q = parts.join("&");
   return `mailto:${siteConfig.email}${q ? `?${q}` : ""}`;
 }

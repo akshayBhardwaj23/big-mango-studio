@@ -5,10 +5,14 @@ export type PricingDifferentiation = {
   embrace: string[];
 };
 
+export type Currency = "inr" | "usd";
+
+/** Display price per currency (ranges are fine) */
+export type PriceDisplay = Record<Currency, string>;
+
 export type PricingTier = {
   name: string;
-  /** Display price (ranges are fine) */
-  price: string;
+  price: PriceDisplay;
   /** Outcome-first headline under the price */
   headline: string;
   /** Who this tier fits */
@@ -20,7 +24,7 @@ export type PricingTier = {
 export const pricingTiers: PricingTier[] = [
   {
     name: "Starter",
-    price: "₹25k+",
+    price: { inr: "₹25k+", usd: "$900+" },
     headline: "Conversion-first landing page for early-stage products",
     bestFor:
       "Best for founders validating an idea or launching fast without wasting time on templates or bloated agencies.",
@@ -40,7 +44,7 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "Growth",
-    price: "₹60k+",
+    price: { inr: "₹60k+", usd: "$2,400+" },
     headline: "Multi-page site built to convert traffic into demos and trials",
     bestFor:
       "Best for startups moving beyond MVP and needing a credible, conversion-ready presence.",
@@ -62,7 +66,7 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "Premium",
-    price: "₹1L+",
+    price: { inr: "₹1L+", usd: "$4,500+" },
     headline: "Full product marketing site for serious launches",
     bestFor:
       "Best for teams preparing for launch, fundraising, or scaling acquisition.",
@@ -83,3 +87,28 @@ export const pricingTiers: PricingTier[] = [
     },
   },
 ];
+
+/**
+ * The "most founders start with…" callout under the pricing intro.
+ *
+ * USD is priced to the market, not converted from INR — a straight conversion
+ * ($300) reads as template work to a US/EU buyer regardless of what's in scope.
+ */
+export const pricingAnchor: Record<Currency, string> = {
+  inr: "Most founders start with ₹60k+ to ₹1L+ projects once we define scope on a call.",
+  usd: "Most founders start with $2,400+ to $4,500+ projects once we define scope on a call.",
+};
+
+/**
+ * Risk reversal, shown under the pricing grid.
+ *
+ * Addresses the objection a portfolio can't answer: a founder who has never
+ * met you is being asked to pay up front, from across the world. Moving the
+ * first real decision point to *before* payment removes most of that risk.
+ *
+ * ⚠️ This is a promise to customers. Only keep it if you'll honour it.
+ */
+export const guarantee = {
+  title: "See the thinking before you pay",
+  body: "We start with positioning, structure, and copy — the part that decides whether a site converts. You review that first. If the direction isn't right, say so and we part ways with no invoice. Nobody should be paying for a site they already know they won't use.",
+} as const;

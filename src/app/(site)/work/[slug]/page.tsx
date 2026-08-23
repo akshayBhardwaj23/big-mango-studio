@@ -115,6 +115,29 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.context}
             </p>
 
+            {project.metrics?.length ? (
+              <>
+                <h2 className="mt-12 text-sm font-semibold uppercase tracking-[0.2em] text-neutral-500">
+                  By the numbers
+                </h2>
+                <dl className="mt-5 grid gap-4 sm:grid-cols-3">
+                  {project.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="flex flex-col-reverse rounded-2xl border border-white/[0.08] bg-[var(--surface-elevated)] p-5"
+                    >
+                      <dt className="mt-1.5 text-sm leading-snug text-neutral-400">
+                        {m.label}
+                      </dt>
+                      <dd className="font-[family-name:var(--font-display)] text-3xl font-bold tabular-nums text-[var(--accent)]">
+                        {m.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            ) : null}
+
             <h2 className="mt-12 text-sm font-semibold uppercase tracking-[0.2em] text-neutral-500">
               Results
             </h2>

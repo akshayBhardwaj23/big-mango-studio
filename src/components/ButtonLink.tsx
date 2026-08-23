@@ -1,11 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { track } from "@vercel/analytics";
 
 type Props = {
   href: string;
   children: ReactNode;
   className?: string;
   variant?: "primary" | "secondary" | "ghost" | "inverse";
+  /**
+   * Where on the page this CTA sits (e.g. "hero", "pricing-starter", "footer").
+   * Reported to analytics on click so we can tell which placements convert —
+   * without this, all 5 mailto CTAs are indistinguishable.
+   */
+  track?: string;
 } & Omit<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
   "href" | "className" | "children"
@@ -27,6 +36,8 @@ export function ButtonLink({
   children,
   className,
   variant = "primary",
+  track: trackLocation,
+  onClick,
   ...rest
 }: Props) {
   const classes = `${variantClass[variant]} ${className ?? ""}`.trim();
@@ -35,9 +46,19 @@ export function ButtonLink({
     href.startsWith("mailto:") ||
     href.startsWith("//");
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (trackLocation) {
+      track("cta_click", {
+        location: trackLocation,
+        kind: href.startsWith("mailto:") ? "email" : "link",
+      });
+    }
+    onClick?.(e);
+  };
+
   if (!external) {
     return (
-      <Link href={href} className={classes} {...rest}>
+      <Link href={href} className={classes} onClick={handleClick} {...rest}>
         {children}
       </Link>
     );
@@ -49,6 +70,7 @@ export function ButtonLink({
       className={classes}
       rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
       target={href.startsWith("mailto:") ? undefined : "_blank"}
+      onClick={handleClick}
       {...rest}
     >
       {children}

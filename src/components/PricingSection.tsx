@@ -1,9 +1,14 @@
+"use client";
+
 import { ButtonLink } from "@/components/ButtonLink";
+import { CurrencyToggle, useCurrency } from "@/components/CurrencyToggle";
 import { bookConversionPlan } from "@/content/cta";
-import { pricingTiers } from "@/content/pricing";
+import { guarantee, pricingAnchor, pricingTiers } from "@/content/pricing";
 import { mailtoLink } from "@/content/site";
 
 export function PricingSection() {
+  const { currency, choose } = useCurrency();
+
   return (
     <section
       id="pricing"
@@ -19,9 +24,12 @@ export function PricingSection() {
               Clear packages. No mystery invoices.
             </h2>
           </div>
-          <p className="shrink-0 rounded-full border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-[var(--accent)] sm:mt-10 sm:text-left">
-            Typical delivery: 7-14 days
-          </p>
+          <div className="flex shrink-0 flex-col items-start gap-3 sm:mt-10 sm:items-end">
+            <p className="rounded-full border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-[var(--accent)] sm:text-left">
+              Typical delivery: 7-14 days
+            </p>
+            <CurrencyToggle currency={currency} onChange={choose} />
+          </div>
         </div>
         <p className="mt-4 max-w-2xl text-lg text-neutral-400">
           Ranges beat silence. Most projects fall into one of these. Final quote
@@ -33,8 +41,7 @@ export function PricingSection() {
           that actually converts.
         </p>
         <p className="mt-4 max-w-2xl rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 px-5 py-4 text-base font-medium leading-relaxed text-neutral-200">
-          Most founders start with ₹60k+ to ₹1L+ projects once we define scope on
-          a call.
+          {pricingAnchor[currency]}
         </p>
         <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-8">
           {pricingTiers.map((tier) => (
@@ -45,8 +52,8 @@ export function PricingSection() {
               <p className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
                 {tier.name}
               </p>
-              <p className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold text-white">
-                {tier.price}
+              <p className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold tabular-nums text-white">
+                {tier.price[currency]}
               </p>
               <p className="mt-3 text-base font-semibold leading-snug text-white">
                 {tier.headline}
@@ -83,9 +90,11 @@ export function PricingSection() {
               <ButtonLink
                 href={mailtoLink(
                   `Big Mango Studio: Pricing question (${tier.name})`,
+                  bookConversionPlan.mailBody,
                 )}
                 variant="secondary"
                 className="mt-8 w-full justify-center py-3"
+                track={`pricing-${tier.name.toLowerCase()}`}
               >
                 Discuss {tier.name}
               </ButtonLink>
@@ -93,7 +102,24 @@ export function PricingSection() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-[1.75rem] border border-white/[0.08] bg-[var(--surface-elevated)] p-8 text-center shadow-xl shadow-black/40 sm:p-10">
+        <div className="mt-10 flex flex-col gap-4 rounded-[1.75rem] border-2 border-emerald-400/30 bg-emerald-400/[0.06] p-8 sm:flex-row sm:items-start sm:gap-6 sm:p-10">
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-xl text-emerald-300"
+            aria-hidden
+          >
+            ✓
+          </span>
+          <div className="min-w-0">
+            <p className="font-[family-name:var(--font-display)] text-xl font-bold text-white sm:text-2xl">
+              {guarantee.title}
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-neutral-300">
+              {guarantee.body}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 rounded-[1.75rem] border border-white/[0.08] bg-[var(--surface-elevated)] p-8 text-center shadow-xl shadow-black/40 sm:p-10">
           <p className="font-[family-name:var(--font-display)] text-xl font-bold text-white sm:text-2xl">
             Not sure which plan fits?
           </p>
@@ -102,9 +128,13 @@ export function PricingSection() {
             we don&apos;t work together.
           </p>
           <ButtonLink
-            href={mailtoLink(bookConversionPlan.mailSubject)}
+            href={mailtoLink(
+              bookConversionPlan.mailSubject,
+              bookConversionPlan.mailBody,
+            )}
             variant="primary"
             className="mt-8 inline-flex px-10 py-3.5 text-base"
+            track="pricing-unsure"
           >
             {bookConversionPlan.label}
           </ButtonLink>

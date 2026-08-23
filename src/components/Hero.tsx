@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bookConversionPlan, getWebsite7Days } from "@/content/cta";
-import { mailtoLink } from "@/content/site";
+import { AvailabilityBadge } from "@/components/AvailabilityBadge";
+import { bookConversionPlan } from "@/content/cta";
+import { mailtoLink, siteConfig } from "@/content/site";
 import { offers } from "@/content/services";
 
 function HeaderCta({ href, label }: { href: string; label: string }) {
@@ -60,9 +61,12 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-12 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:gap-16 lg:pb-20 lg:pt-16">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-12 lg:items-start xl:gap-16">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/75 drop-shadow-sm">
-              Conversion-focused studio · SaaS &amp; AI
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/75 drop-shadow-sm">
+                Conversion-focused studio · SaaS &amp; AI
+              </p>
+              <AvailabilityBadge />
+            </div>
             <h1 className="mt-6 font-[family-name:var(--font-display)] text-[clamp(2.1rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-white drop-shadow-md">
               We turn SaaS &amp; AI products into{" "}
               <span className="text-[var(--accent)]">high-converting websites</span>{" "}
@@ -76,12 +80,11 @@ export function Hero() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-10">
               <HeaderCta
-                href={mailtoLink(bookConversionPlan.mailSubject)}
+                href={mailtoLink(
+                  bookConversionPlan.mailSubject,
+                  bookConversionPlan.mailBody,
+                )}
                 label={bookConversionPlan.label}
-              />
-              <HeaderCta
-                href={mailtoLink(getWebsite7Days.mailSubject)}
-                label={getWebsite7Days.label}
               />
               <Link
                 href="/#work"
@@ -90,20 +93,30 @@ export function Hero() {
                 See recent work →
               </Link>
             </div>
+            {/* Visible address: a mailto: click does nothing on a machine with no
+                mail client configured, and the lead is lost silently. */}
+            <p className="mt-5 text-sm text-white/60">
+              Or email{" "}
+              <a
+                href={mailtoLink()}
+                className="font-medium text-white/85 underline-offset-4 hover:text-white hover:underline"
+              >
+                {siteConfig.email}
+              </a>
+            </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-10 sm:grid-cols-3 md:gap-6">
+        {/* Labels only — the full descriptions live in OfferSection further down
+            the page. Repeating both on one screen just dilutes them. */}
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 pt-8">
           {offers.map((o, i) => (
-            <div key={o.title} className="min-w-0">
+            <div key={o.title} className="flex items-baseline gap-2">
               <span className="font-mono text-xs font-medium tabular-nums text-[var(--accent)]">
                 #{String(i + 1).padStart(2, "0")}
               </span>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-sm font-semibold leading-snug text-white sm:text-base">
+              <p className="font-[family-name:var(--font-display)] text-sm font-semibold leading-snug text-white sm:text-base">
                 {o.title}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-white/65 sm:text-sm">
-                {o.body}
               </p>
             </div>
           ))}

@@ -3,21 +3,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { track } from "@vercel/analytics";
 import { bookConversionPlan } from "@/content/cta";
 import { mailtoLink, siteConfig } from "@/content/site";
 
+// No "Home" entry: the logo already links there, and dropping it keeps the bar
+// on one line now that FAQ is included.
 const nav = [
-  { href: "/", label: "Home" },
   { href: "/#offer", label: "What we Offer" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#services", label: "How we build" },
   { href: "/work", label: "Work" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 function NavCta({ className = "" }: { className?: string }) {
   return (
     <a
-      href={mailtoLink(bookConversionPlan.mailSubject)}
+      href={mailtoLink(
+        bookConversionPlan.mailSubject,
+        bookConversionPlan.mailBody,
+      )}
+      onClick={() => track("cta_click", { location: "header", kind: "email" })}
       className={`group inline-flex items-center gap-3 rounded-full border border-white/35 bg-white/5 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:border-white/55 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50 ${className}`}
     >
       <span className="max-w-[min(100%,14rem)] leading-snug sm:max-w-none">

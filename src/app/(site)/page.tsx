@@ -8,6 +8,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { ButtonLink } from "@/components/ButtonLink";
+import { FaqJsonLd, OrganizationJsonLd } from "@/components/StructuredData";
+import { TeardownSection } from "@/components/TeardownSection";
 import { WhoForSection } from "@/components/WhoForSection";
 import { WhyUs } from "@/components/WhyUs";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
@@ -15,11 +17,25 @@ import { bookConversionPlan, getWebsite7Days } from "@/content/cta";
 import { siteConfig, mailtoLink } from "@/content/site";
 import { getFeaturedProjects } from "@/lib/projects";
 
+/**
+ * Regenerate twice a day (12h).
+ *
+ * The page is otherwise fully static, which would freeze anything derived from
+ * the current date at build time — the availability month would stay stuck on
+ * whenever the site was last deployed, and the years-of-experience figure would
+ * never roll over. Must be a literal: `60 * 60 * 12` is not statically
+ * analyzable and Next will reject it.
+ */
+export const revalidate = 43200;
+
 export default function HomePage() {
   const featured = getFeaturedProjects();
 
   return (
     <>
+      <OrganizationJsonLd />
+      <FaqJsonLd />
+
       <Hero />
 
       <LogoCloud />
@@ -59,14 +75,22 @@ export default function HomePage() {
             View all projects
           </ButtonLink>
           <ButtonLink
-            href={mailtoLink(getWebsite7Days.mailSubject)}
+            href={mailtoLink(
+              getWebsite7Days.mailSubject,
+              getWebsite7Days.mailBody,
+            )}
             variant="primary"
             className="px-10 py-3.5 text-base"
+            track="work-grid"
           >
             {getWebsite7Days.label}
           </ButtonLink>
         </div>
       </Section>
+
+      {/* Placed straight after the proof: catches visitors who are convinced
+          but not ready to spend, and gives them a reason to make contact. */}
+      <TeardownSection />
 
       <Section
         id="process"
@@ -81,6 +105,7 @@ export default function HomePage() {
       <WhoForSection />
 
       <Section
+        id="faq"
         eyebrow="FAQ"
         title="Questions founders ask before we start."
         description="Straight answers, no agency fog."
@@ -105,18 +130,15 @@ export default function HomePage() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink
-              href={mailtoLink(bookConversionPlan.mailSubject)}
+              href={mailtoLink(
+                bookConversionPlan.mailSubject,
+                bookConversionPlan.mailBody,
+              )}
               variant="inverse"
               className="px-10 py-3.5 text-base shadow-xl shadow-black/30"
+              track="final-cta"
             >
               {bookConversionPlan.label}
-            </ButtonLink>
-            <ButtonLink
-              href={mailtoLink(getWebsite7Days.mailSubject)}
-              variant="secondary"
-              className="border-white/40 bg-black/25 px-10 py-3.5 text-base text-white backdrop-blur-sm hover:bg-black/40"
-            >
-              {getWebsite7Days.label}
             </ButtonLink>
           </div>
           <p className="mt-6 text-sm text-white/70">
