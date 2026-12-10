@@ -7,6 +7,7 @@ import { ProcessSteps } from "@/components/ProcessSteps";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import { ServiceGrid } from "@/components/ServiceGrid";
+import { CapabilityGrid } from "@/components/CapabilityGrid";
 import { ButtonLink } from "@/components/ButtonLink";
 import { FaqJsonLd, OrganizationJsonLd } from "@/components/StructuredData";
 import { TeardownSection } from "@/components/TeardownSection";
@@ -54,6 +55,19 @@ export default function HomePage() {
         className="bg-[var(--surface-muted)]"
       >
         <ServiceGrid />
+      </Section>
+
+      {/* Second-tier services. Sits after the build offer so the website stays
+          the lead, but before pricing — a visitor who needs ads or brand work
+          sees it covered before they decide we're website-only and leave. */}
+      <Section
+        id="capabilities"
+        eyebrow="More than the site"
+        title="The rest of the marketing stack, when you need it."
+        description="Most teams start with the website. When you need the channels that feed it — brand, ads, SEO, lifecycle — you don’t have to go and brief a second agency."
+        className="bg-black"
+      >
+        <CapabilityGrid />
       </Section>
 
       <PricingSection />

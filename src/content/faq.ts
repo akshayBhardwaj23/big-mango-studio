@@ -31,10 +31,11 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: "Do you only build websites?",
-    a: "The website is the hub, and we often pair it with launch messaging, landing experiments, and analytics hooks so you can learn fast after go-live.",
+    a: "No. The website is usually the first job because that’s where traffic turns into signups, but we also cover brand and visual identity, paid ads, SEO and content, lifecycle email, and the analytics underneath them. If you need the site and the channels feeding it, you can scope both with us instead of briefing two agencies.",
   },
+  // ⚠️ The 30-day fix window is a promise to customers. Keep it only if you'll honour it.
   {
     q: "What happens after launch?",
-    a: "You get a site you can edit and a short handover on how it’s put together. If you want us to keep iterating on conversion after launch, we scope that separately rather than bundling a retainer you may not need.",
+    a: "You get a site you can edit, a short handover on how it’s put together, and 30 days where anything broken from our build gets fixed. From there it’s your call: stop at launch with a site you fully own, or keep us on and we keep improving it as you learn what converts. If you stop and want changes later, that’s fine too — we scope it then as its own piece of work.",
   },
 ];

@@ -54,6 +54,15 @@ export function OrganizationJsonLd() {
           "Conversion rate optimization",
           "Next.js",
           "React",
+          // Second-tier services (src/content/services.ts). Listed so the
+          // studio surfaces for founders searching the channel, not just
+          // the build.
+          "Brand identity design",
+          "Paid advertising campaigns",
+          "Search engine optimization",
+          "Lifecycle and email marketing",
+          "Social media creative",
+          "Marketing analytics",
         ],
       }}
     />

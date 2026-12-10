@@ -9,10 +9,15 @@ import { mailtoLink, siteConfig } from "@/content/site";
 
 // No "Home" entry: the logo already links there, and dropping it keeps the bar
 // on one line now that FAQ is included.
+//
+// "Marketing" rather than "Services": "What we Offer" already reads as the
+// services menu, so a second entry by that name looks like a duplicate. This
+// one is the scan target for a visitor who wants ads/SEO/brand work.
 const nav = [
   { href: "/#offer", label: "What we Offer" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#services", label: "How we build" },
+  { href: "/#capabilities", label: "Marketing" },
   { href: "/work", label: "Work" },
   { href: "/#faq", label: "FAQ" },
 ];
@@ -73,20 +78,31 @@ export function SiteHeader() {
               sizes="(max-width: 640px) 96px, 112px"
             />
           </span>
-          <span className="hidden font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white sm:inline">
+          {/* Hidden from lg up, where the nav itself appears. Measured budget:
+              the bar needs 1156px with this wordmark, but max-w-6xl caps the
+              usable row at 1104px and never grows past it, so a wider screen
+              does not rescue it. Dropping the wordmark leaves 118px of slack;
+              keeping it left 8px, which any font or zoom change would break.
+              Nothing is lost — the logo image already reads "big mango
+              studio". Below lg the hamburger frees the room, so tablet and
+              mobile keep it. */}
+          <span className="hidden font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white sm:inline lg:hidden">
             {siteConfig.name}
           </span>
         </Link>
 
+        {/* gap-5 at lg, gap-8 from xl: six items plus the CTA do not fit on one
+            line at 1024 with the wider gap, and the labels break mid-phrase
+            ("What / we / Offer") without whitespace-nowrap. */}
         <nav
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-5 lg:flex xl:gap-8"
           aria-label="Main"
         >
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-white/65 transition hover:text-white"
+              className="whitespace-nowrap text-sm font-medium text-white/65 transition hover:text-white"
             >
               {item.label}
             </Link>
